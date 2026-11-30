@@ -28,6 +28,8 @@ torch::autograd::tensor_list rasterize(
 
 // Ideally we would need to turn off autograd handling and re-dispatch, but we just call
 // kernels directly (CUDA or CPU based on input device)
+namespace {
+
 class RasterizeFunction : public torch::autograd::Function<RasterizeFunction> {
  public:
   static torch::autograd::tensor_list forward(
@@ -50,6 +52,8 @@ class RasterizeFunction : public torch::autograd::Function<RasterizeFunction> {
     return {torch::Tensor(), torch::Tensor(), torch::Tensor(), torch::Tensor(), torch::Tensor()};
   }
 };
+
+} // namespace
 
 torch::autograd::tensor_list rasterize_autograd(
     const torch::Tensor& v,
