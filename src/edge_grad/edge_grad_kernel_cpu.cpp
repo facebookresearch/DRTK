@@ -187,8 +187,9 @@ void edge_grad_backward_cpu_impl(
       const int64_t y = (index / W) % H;
       const int64_t n = index / (H * W);
 
-      if (x >= (W - 1) || y >= (H - 1))
+      if (x >= (W - 1) || y >= (H - 1)) {
         continue;
+      }
 
       // CRD (center-right-down) 2x2 neighborhood
       const int32_t* idx_n = index_img_ptr + n * idx_sN;
