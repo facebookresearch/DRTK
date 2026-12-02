@@ -181,14 +181,14 @@ void interpolate_backward_cpu_impl(
         scalar_t* vert_grad_n = vert_requires_grad ? vert_grad_ptr + vg_sN * n : nullptr;
 
         const scalar_t* bary_ptr = bary_img_ptr + bary_sN * n + bary_sH * h + bary_sW * w;
-        scalar_t bary_0 = scalar_t(0), bary_1 = scalar_t(0), bary_2 = scalar_t(0);
+        auto bary_0 = scalar_t(0), bary_1 = scalar_t(0), bary_2 = scalar_t(0);
         if (vert_requires_grad) {
           bary_0 = bary_ptr[0 * bary_sB];
           bary_1 = bary_ptr[1 * bary_sB];
           bary_2 = bary_ptr[2 * bary_sB];
         }
 
-        scalar_t bg_0 = scalar_t(0), bg_1 = scalar_t(0), bg_2 = scalar_t(0);
+        auto bg_0 = scalar_t(0), bg_1 = scalar_t(0), bg_2 = scalar_t(0);
 
         for (int64_t i = 0; i < C; ++i) {
           scalar_t g_out = go_ptr[i * go_sC];
@@ -461,7 +461,7 @@ std::tuple<torch::Tensor, torch::Tensor, torch::Tensor, torch::Tensor> interpola
     const int32_t* vi_ptr = vi_c.data_ptr<int32_t>();
     const scalar_t* bary_ptr = bary_img_c.data_ptr<scalar_t>();
     const int64_t* row_pixels_ptr = row_pixels.data_ptr<int64_t>();
-    scalar_t* values_ptr = values.data_ptr<scalar_t>();
+    auto* values_ptr = values.data_ptr<scalar_t>();
 
     // Match the CUDA contract: foreground index_img entries come from
     // rasterization and are valid face ids. Do not validate per pixel here.
@@ -519,7 +519,7 @@ torch::Tensor interpolation_matrix_cpu_backward(
     const int32_t* index_ptr = index_img_c.data_ptr<int32_t>();
     const scalar_t* grad_ptr = grad_values_c.data_ptr<scalar_t>();
     const int64_t* row_pixels_ptr = row_pixels_c.data_ptr<int64_t>();
-    scalar_t* bary_grad_ptr = bary_grad.data_ptr<scalar_t>();
+    auto* bary_grad_ptr = bary_grad.data_ptr<scalar_t>();
 
     // row_pixels was produced by the forward op, and index_img follows the
     // same rasterization contract as the CUDA path.
@@ -592,7 +592,7 @@ torch::Tensor interpolation_normal_matrix_values_cpu(
         const int32_t* pair_ptr = pair_indices_c.data_ptr<int32_t>();
         const int32_t* index_ptr = index_img_c.data_ptr<int32_t>();
         const scalar_t* bary_ptr = bary_img_c.data_ptr<scalar_t>();
-        scalar_t* values_ptr = values.data_ptr<scalar_t>();
+        auto* values_ptr = values.data_ptr<scalar_t>();
 
         // Match the CUDA contract: foreground index_img entries are valid face
         // ids, and pair_indices was built for the same topology.
@@ -650,7 +650,7 @@ torch::Tensor interpolation_normal_matrix_values_cpu_backward(
         const int32_t* index_ptr = index_img_c.data_ptr<int32_t>();
         const scalar_t* bary_ptr = bary_img_c.data_ptr<scalar_t>();
         const scalar_t* grad_ptr = grad_values_c.data_ptr<scalar_t>();
-        scalar_t* bary_grad_ptr = bary_grad.data_ptr<scalar_t>();
+        auto* bary_grad_ptr = bary_grad.data_ptr<scalar_t>();
 
         // Match the CUDA contract: foreground index_img entries are valid face
         // ids, and pair_indices was built for the same topology.

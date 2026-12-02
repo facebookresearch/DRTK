@@ -263,8 +263,8 @@ void edge_grad_backward_cpu_impl(
       const scalar_t* img_n = img_ptr + img_sN * n;
       const scalar_t* go_n = grad_output_ptr + go_sN * n;
 
-      scalar_t grad_dot_x = scalar_t(0);
-      scalar_t grad_dot_y = scalar_t(0);
+      auto grad_dot_x = scalar_t(0);
+      auto grad_dot_y = scalar_t(0);
 
       if (lr_diff) {
         const scalar_t* img_right = img_n + y * img_sH + (x + 1) * img_sW;
