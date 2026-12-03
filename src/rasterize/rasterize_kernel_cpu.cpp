@@ -18,13 +18,13 @@ using namespace math;
 namespace {
 
 inline uint32_t float_as_uint(float f) {
-  uint32_t u;
+  uint32_t u = 0;
   std::memcpy(&u, &f, sizeof(u));
   return u;
 }
 
 inline float uint_as_float(uint32_t u) {
-  float f;
+  float f = 0;
   std::memcpy(&f, &u, sizeof(f));
   return f;
 }
