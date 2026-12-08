@@ -21,10 +21,10 @@ from drtk.utils import load_torch_ops
 
 try:
     load_torch_ops("drtk.pixel_grid_mesh_ext")
-except ImportError:
+except ImportError as error:
     # On a ROCm build without the extension, importing drtk still works and the pixel-grid
-    # operators below are None.
-    if th.version.hip is None:
+    # operators below are None. Only that missing entry point is tolerated.
+    if th.version.hip is None or "PyInit_pixel_grid_mesh_ext" not in str(error):
         raise
 
 _Build = Callable[
