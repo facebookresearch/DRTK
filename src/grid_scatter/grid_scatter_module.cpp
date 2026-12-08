@@ -29,6 +29,8 @@ torch::Tensor grid_scatter_2d(
       input, grid, output_height, output_width, padding_mode, interpolation_mode, align_corners);
 }
 
+namespace {
+
 // Ideally we would need to turn off autograd handling and re-dispatch, but we just call
 // cuda kernels directly
 class GridScatter2DFunction : public torch::autograd::Function<GridScatter2DFunction> {
@@ -96,6 +98,8 @@ class GridScatter2DFunction : public torch::autograd::Function<GridScatter2DFunc
     return out;
   }
 };
+
+} // namespace
 
 torch::Tensor grid_scatter_2d_autograd(
     const torch::Tensor& input,
