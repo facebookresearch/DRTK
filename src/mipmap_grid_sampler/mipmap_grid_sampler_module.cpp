@@ -39,6 +39,8 @@ torch::Tensor mipmap_grid_sampler_2d(
       clip_grad);
 }
 
+namespace {
+
 // Ideally we would need to turn off autograd handling and re-dispatch, but we just call
 // cuda kernels directly
 class MipmapGridSample2DFunction : public torch::autograd::Function<MipmapGridSample2DFunction> {
@@ -186,6 +188,7 @@ class MipmapGridSample2DFunction : public torch::autograd::Function<MipmapGridSa
     return grads;
   }
 };
+} // namespace
 
 torch::Tensor mipmap_grid_sampler_2d_autograd(
     const torch::TensorList& input,
