@@ -76,7 +76,7 @@ void rasterize_triangles_cpu(
       const int64_t id = index % n_prim;
 
       const int32_t* vi_face = vi_ptr + vi_sN * n + vi_sF * id;
-      const int32_t vi_0 =
+      const auto vi_0 =
           static_cast<int32_t>(static_cast<uint32_t>(vi_face[vi_sI * 0]) & 0x0FFFFFFFU);
       const int32_t vi_1 = vi_face[vi_sI * 1];
       const int32_t vi_2 = vi_face[vi_sI * 2];
@@ -151,8 +151,8 @@ void rasterize_triangles_cpu(
 
       for (int y = bb_min_y; y <= bb_max_y; ++y) {
         for (int x = bb_min_x; x <= bb_max_x; ++x) {
-          const scalar_t px = static_cast<scalar_t>(x);
-          const scalar_t py = static_cast<scalar_t>(y);
+          const auto px = static_cast<scalar_t>(x);
+          const auto py = static_cast<scalar_t>(y);
 
           scalar_t bary_0 =
               canonical_edge_function(vi_1, vi_2, p1_x, p1_y, p2_x, p2_y, px, py) * sign_denom;
@@ -185,7 +185,7 @@ void rasterize_triangles_cpu(
 
           // Interpolate inverse depth linearly
           const scalar_t depth_inverse = d_inv_0 * bary_0 + d_inv_1 * bary_1 + d_inv_2 * bary_2;
-          const float depth = static_cast<float>(scalar_t(1) / epsclamp(depth_inverse));
+          const auto depth = static_cast<float>(scalar_t(1) / epsclamp(depth_inverse));
 
           const uint64_t packed_val = (static_cast<uint64_t>(float_as_uint(depth)) << 32u) |
               static_cast<uint64_t>(static_cast<uint32_t>(id));
