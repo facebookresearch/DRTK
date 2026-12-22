@@ -24,6 +24,8 @@ render(const torch::Tensor& v, const torch::Tensor& vi, const torch::Tensor& ind
 
 // Ideally we would need to turn off autograd handling and re-dispatch, but we just call
 // kernels directly (CUDA or CPU based on input device)
+namespace {
+
 class RenderFunction : public torch::autograd::Function<RenderFunction> {
  public:
   static torch::autograd::tensor_list forward(
@@ -70,6 +72,8 @@ class RenderFunction : public torch::autograd::Function<RenderFunction> {
     return out;
   }
 };
+
+} // namespace
 
 torch::autograd::tensor_list
 render_autograd(const torch::Tensor& v, const torch::Tensor& vi, const torch::Tensor& index_img) {
