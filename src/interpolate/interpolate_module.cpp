@@ -188,7 +188,7 @@ NormalMatrixStructure build_normal_matrix_structure(
   auto pair_cpu = torch::empty({N, F, 9}, int_options);
 
   std::vector<int64_t> row_counts(num_vertices);
-  int64_t* col_ptr = col_cpu.data_ptr<int64_t>();
+  auto* col_ptr = col_cpu.data_ptr<int64_t>();
   for (size_t value_index = 0; value_index < unique_keys.size(); ++value_index) {
     const int64_t key = unique_keys[value_index];
     const int64_t row = key / num_vertices;
@@ -197,13 +197,13 @@ NormalMatrixStructure build_normal_matrix_structure(
     col_ptr[value_index] = col;
   }
 
-  int64_t* crow_ptr = crow_cpu.data_ptr<int64_t>();
+  auto* crow_ptr = crow_cpu.data_ptr<int64_t>();
   crow_ptr[0] = 0;
   for (int64_t row = 0; row < num_vertices; ++row) {
     crow_ptr[row + 1] = crow_ptr[row] + row_counts[static_cast<size_t>(row)];
   }
 
-  int32_t* pair_ptr = pair_cpu.data_ptr<int32_t>();
+  auto* pair_ptr = pair_cpu.data_ptr<int32_t>();
   at::parallel_for(0, num_pairs, /*grain_size=*/4096, [&](int64_t begin, int64_t end) {
     for (int64_t pair_index = begin; pair_index < end; ++pair_index) {
       const auto found = std::lower_bound(unique_keys.begin(), unique_keys.end(), keys[pair_index]);
